@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocValue — Création & Livraison de Documents</title>
+  <meta name="description" content="Créez vos documents en quelques étapes. Suivi en temps réel, livraison PDF ou papier, paiement en ligne sécurisé. Assistance 24/7.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="shortcut icon" href="https://i.pinimg.com/1200x/d2/ab/c3/d2abc3f6a1f186ab93c7f8ae071a4f36.jpg" type="image/x-icon">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner" role="navigation" aria-label="En-tête principal">
+      <div class="brand">
+        <img src="https://i.pinimg.com/1200x/d2/ab/c3/d2abc3f6a1f186ab93c7f8ae071a4f36.jpg" alt="Logo DocValue" class="logo" />
+        <span class="brand-name">DocValue</span>
+      </div>
+      <nav class="nav">
+        <a href="#features">Fonctionnalités</a>
+        <a href="#onboarding">Commencer</a>
+        <a href="#pricing">Tarifs</a>
+        <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" aria-label="Basculer le mode sombre">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Créez vos documents, sans stress.</h1>
+          <p class="sub">
+            Une expérience simple et épurée : onboarding par questions, suivi en temps réel,
+            livraison <strong>PDF</strong> ou <strong>papier</strong>, et paiement sécurisé.
+          </p>
+          <div class="hero-ctas">
+            <a href="#onboarding" class="btn btn-accent" role="button">Démarrer maintenant</a>
+            <a href="#features" class="btn btn-outline" role="button">Découvrir</a>
+          </div>
+          <ul class="hero-bullets">
+            <li>Plus besoin de s’inquiéter — <em>DocValue est là pour vous</em></li>
+            <li>Pas besoin de chercher — <em>tout est à portée de main</em></li>
+            <li>Assistance IA 24/7</li>
+          </ul>
+        </div>
+        <figure class="hero-visual" aria-label="Aperçu de l’interface DocValue">
+          <img src="https://i.pinimg.com/736x/40/76/fc/4076fcfe75ac91635549cda45a12fe6a.jpg" alt="Aperçu d'une interface minimaliste avec barre de progression et aperçu de document">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+      <div class="container grid-3">
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">📝</div>
+          <h3>suivez la progression </h3>
+          <p>Questions clés, libellés clairs, aide contextuelle, et barre de progression rassurante.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">⏱️</div>
+          <h3>Suivi en temps réel</h3>
+          <p>Aperçu en direct de vos documents en cours de création.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>Paiement simple</h3>
+          <p>Résumé clair du coût total et formulaire optimisé</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Onboarding multi-étapes -->
+    <section id="onboarding" class="onboarding container" aria-labelledby="onboarding-title">
+      <h2 id="onboarding-title">Commencer en 3 étapes</h2>
+
+      <!-- Progress bar -->
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progression de l'onboarding">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+
+      <form id="onboardingForm" novalidate>
+        <!-- Étape 1 : infos de base -->
+        <fieldset class="step active" aria-label="Informations de base">
+          <legend class="sr-only">Informations de base</legend>
+          <div class="form-row">
+            <label for="docType">Type de document</label>
+            <select id="docType" name="docType" required>
+              <option value="">— Choisir —</option>
+              <option>Contrat</option>
+              <option>Attestation</option>
+              <option>Facture</option>
+              <option>Autre</option>
+            </select>
+            <small class="help">Ex. : contrat de prestation, attestation d’emploi, etc.</small>
+          </div>
+          <div class="form-row">
+            <label for="title">Titre du document</label>
+            <input id="title" name="title" type="text" placeholder="Ex. Contrat de prestation — Dupont SARL" required/>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-accent next">Étape suivante</button>
+          </div>
+        </fieldset>
+
+        <!-- Étape 2 : contenu -->
+        <fieldset class="step" aria-label="Contenu essentiel">
+          <legend class="sr-only">Contenu essentiel</legend>
+          <div class="form-row">
+            <label for="parties">Parties concernées</label>
+            <input id="parties" name="parties" type="text" placeholder="Nom(s) / Raison(s) sociale(s)" required/>
+          </div>
+          <div class="form-row">
+            <label for="clauses">Points clés / clauses</label>
+            <textarea id="clauses" name="clauses" rows="4" placeholder="Listez rapidement les points importants…" required></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost prev">Retour</button>
+            <button type="button" class="btn btn-accent next">Étape suivante</button>
+          </div>
+        </fieldset>
+
+        <!-- Étape 3 : livraison -->
+        <fieldset class="step" aria-label="Livraison">
+          <legend class="sr-only">Livraison</legend>
+          <div class="form-row">
+            <span class="label">Méthode de livraison</span>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="delivery" value="pdf" checked>
+                <span>Version numérique (PDF sécurisé par email)</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="delivery" value="paper">
+                <span>Version papier (envoi + suivi)</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="email">Email de réception</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" required/>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost prev">Retour</button>
+            <button type="submit" class="btn btn-accent">Créer mon document</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Traitement en cours -->
+      <div id="processing" class="processing" aria-live="polite" aria-atomic="true" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="processing-text">
+          Nous créons votre document… <span id="processingTip">Analyse des informations…</span>
+        </p>
+      </div>
+
+      <!-- Aperçu & Suivi -->
+      <div id="preview" class="preview card" hidden>
+        <div class="preview-header">
+          <h3>Aperçu & Suivi</h3>
+          <span class="status badge">En cours</span>
+        </div>
+        <div class="preview-body">
+          <div class="mock-doc" role="img" aria-label="Aperçu du document généré"></div>
+          <ul class="timeline">
+            <li class="done">Onboarding complété</li>
+            <li class="active">Rédaction automatique</li>
+            <li>Relecture IA</li>
+            <li>Prêt pour livraison</li>
+          </ul>
+        </div>
+        <div class="preview-actions">
+          <a href="#payment" class="btn btn-accent">Passer au paiement</a>
+          <button class="btn btn-outline" id="refreshPreview" type="button">Actualiser</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paiement -->
+    <section id="payment" class="payment container" aria-labelledby="payment-title">
+      <h2 id="payment-title">Paiement sécurisé</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Résumé</h3>
+          <ul class="summary">
+            <li><span>Type de document</span><strong id="sumDocType">—</strong></li>
+            <li><span>Livraison</span><strong id="sumDelivery">—</strong></li>
+            <li><span>Sous-total</span><strong>€29</strong></li>
+            <li><span>Frais (papier si choisi)</span><strong id="sumFees">€0</strong></li>
+            <li class="total"><span>Total</span><strong id="sumTotal">€29</strong></li>
+          </ul>
+        </div>
+        <form class="card pay-form" id="payForm" novalidate>
+          <h3>Payer en un clic</h3>
+          <div class="form-row">
+            <label for="card">Carte bancaire</label>
+            <input id="card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required>
+          </div>
+          <div class="form-row grid-2-compact">
+            <div>
+              <label for="exp">Expiration</label>
+              <input id="exp" inputmode="numeric" placeholder="MM/AA" required>
+            </div>
+            <div>
+              <label for="cvc">CVC</label>
+              <input id="cvc" inputmode="numeric" placeholder="123" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent">Payer €<span id="payAmount">29</span></button>
+          <p class="trust">🔐 Paiement chifré. Aucune donnée sensible n’est stockée.</p>
+        </form>
+      </div>
+      <p class="small-note">Besoin d’aide ? Le chatbot en bas à droite est là 24/7.</p>
+    </section>
+
+    <!-- Tarifs (simple) -->
+    <section id="pricing" class="pricing">
+      <div class="container grid-3">
+        <article class="card plan">
+          <h3>Essentiel</h3>
+          <p class="price">€29</p>
+          <ul>
+            <li>1 document</li>
+            <li>PDF sécurisé</li>
+            <li>Assistance IA</li>
+          </ul>
+          <a href="#onboarding" class="btn btn-outline">Choisir</a>
+        </article>
+        <article class="card plan highlight" aria-label="Plan recommandé">
+          <div class="badge">Recommandé</div>
+          <h3>Pro</h3>
+          <p class="price">€49</p>
+          <ul>
+            <li>Jusqu’à 3 documents</li>
+            <li>PDF + papier (option)</li>
+            <li>Priorité support</li>
+          </ul>
+          <a href="#onboarding" class="btn btn-accent">Choisir</a>
+        </article>
+        <article class="card plan">
+          <h3>Équipe</h3>
+          <p class="price">€99</p>
+          <ul>
+            <li>Jusqu’à 10 documents</li>
+            <li>Espace partagé</li>
+            <li>Support dédié</li>
+          </ul>
+          <a href="#onboarding" class="btn btn-outline">Choisir</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="left">
+        <img src="https://i.pinimg.com/1200x/d2/ab/c3/d2abc3f6a1f186ab93c7f8ae071a4f36.jpg" alt="Logo DocValue" class="logo small" />
+        <p>© <span id="year"></span> DocValue — Tous droits réservés.</p>
+      </div>
+      <nav class="foot-nav">
+        <a href="#" aria-label="Mentions légales">Mentions</a>
+        <a href="#" aria-label="Politique de confidentialité">Confidentialité</a>
+        <a href="#" aria-label="Accessibilité">Accessibilité</a>
+      </nav>
+    </div>
+  </footer>
+
+<!-- Chatbot -->
+
+<script type="module" defer>
+  import Chatbot from "https://cdn.n8nchatui.com/v1/embed.js";
+  Chatbot.init({
+    "n8nChatUrl": "https://yebocoucastile.app.n8n.cloud/webhook/710f1e9c-73e0-4eea-a17d-52070249b41c/chat",
+    "metadata": {}, // Include any custom data to send with each message to your n8n workflow
+    "theme": {
+      "button": {
+        "backgroundColor": "#2563eb",
+        "right": 20,
+        "bottom": 20,
+        "size": 50,
+        "iconColor": "#373434",
+        "customIconSrc": "https://www.shutterstock.com/image-vector/chat-bot-icon-virtual-smart-600nw-2478937553.jpg",
+        "customIconSize": 60,
+        "customIconBorderRadius": 15,
+        "autoWindowOpen": {
+          "autoOpen": false,
+          "openDelay": 2
+        },
+        "borderRadius": "rounded"
+      },
+      "tooltip": {
+        "showTooltip": true,
+        "tooltipMessage": "DocValue IA",
+        "tooltipBackgroundColor": "#f5f5f5",
+        "tooltipTextColor": "#000000",
+        "tooltipFontSize": 15
+      },
+      "chatWindow": {
+        "borderRadiusStyle": "rounded",
+        "avatarBorderRadius": 25,
+        "messageBorderRadius": 6,
+        "showTitle": true,
+        "title": "Docs IA",
+        "titleAvatarSrc": "https://i.pinimg.com/1200x/d2/ab/c3/d2abc3f6a1f186ab93c7f8ae071a4f36.jpg",
+        "avatarSize": 40,
+        "welcomeMessage": "Salut je suis docs IA comment puis-je t'aider ?",
+        "errorMessage": "le service en maintenance",
+        "backgroundColor": "#ffffff",
+        "height": 600,
+        "width": 400,
+        "fontSize": 16,
+        "starterPrompts": [
+          "qui es tu ?",
+          "c'est quoi DocValue ?"
+        ],
+        "starterPromptFontSize": 15,
+        "renderHTML": false,
+        "clearChatOnReload": false,
+        "showScrollbar": false,
+        "botMessage": {
+          "backgroundColor": "#d6d6d6",
+          "textColor": "#000000",
+          "showAvatar": true,
+          "avatarSrc": "https://www.shutterstock.com/image-vector/chat-bot-icon-virtual-smart-600nw-2478937553.jpg"
+        },
+        "userMessage": {
+          "backgroundColor": "#2563eb",
+          "textColor": "#ffffff",
+          "showAvatar": true,
+          "avatarSrc": "https://www.svgrepo.com/show/532363/user-alt-1.svg"
+        },
+        "textInput": {
+          "placeholder": "Entrez un message",
+          "backgroundColor": "#ffffff",
+          "textColor": "#1e1e1f",
+          "sendButtonColor": "#2563eb",
+          "maxChars": 500,
+          "maxCharsWarningMessage": "You exceeded the characters limit. Please input less than 500 characters.",
+          "autoFocus": false,
+          "borderRadius": 6,
+          "sendButtonBorderRadius": 50
+        },
+        "voiceInputConfig": {
+          "enabled": true,
+          "maxRecordingTime": 10,
+          "recordingNotSupportedMessage": "To record audio, use modern browsers like Chrome or Firefox that support audio recording"
+        }
+      }
+    }
+    });
+  </script>
+
+
+
+
+  <script src="app.js" defer></script>
+</body>
+</html>
